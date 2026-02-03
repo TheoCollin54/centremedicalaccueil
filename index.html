@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <title>Borne Médicale - Prise de Rendez-vous</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Roboto', sans-serif;
+        overscroll-behavior-y: none;
+        user-select: none;
+      }
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+
+      /* --- ACCESSIBLE MODE (PMR) --- */
+      .accessible-mode {
+        --tw-text-opacity: 1;
+      }
+
+      /* Reachability: Content starts at 50% height */
+      .accessible-mode main {
+        padding-top: 50vh !important;
+        padding-bottom: 2rem !important;
+      }
+
+      /* Visual split background */
+      .accessible-mode #main-scroll-container {
+        background: linear-gradient(to bottom, #f1f5f9 50%, #f8fafc 50%) !important;
+      }
+
+      /* Scaling interactive elements for PMR comfort */
+      .accessible-mode .text-xs { font-size: 1rem !important; line-height: 1.5rem !important; }
+      .accessible-mode .text-sm { font-size: 1.25rem !important; line-height: 1.75rem !important; }
+      .accessible-mode .text-base { font-size: 1.5rem !important; line-height: 2rem !important; }
+      .accessible-mode .text-lg { font-size: 1.75rem !important; line-height: 2.25rem !important; }
+      .accessible-mode .text-xl { font-size: 2rem !important; line-height: 2.5rem !important; }
+      .accessible-mode .text-2xl { font-size: 2.5rem !important; line-height: 1.2 !important; }
+      .accessible-mode .text-3xl { font-size: 3rem !important; line-height: 1.2 !important; }
+      .accessible-mode .text-4xl { font-size: 4rem !important; line-height: 1.1 !important; }
+      .accessible-mode .text-5xl { font-size: 5rem !important; line-height: 1.1 !important; }
+
+      .accessible-mode .p-2 { padding: 1rem !important; }
+      .accessible-mode .p-3 { padding: 1.25rem !important; }
+      .accessible-mode .p-4 { padding: 1.5rem !important; }
+      .accessible-mode .p-5 { padding: 2rem !important; }
+      .accessible-mode .p-6 { padding: 2.5rem !important; }
+      .accessible-mode .p-8 { padding: 3rem !important; }
+      
+      .accessible-mode .gap-2 { gap: 1rem !important; }
+      .accessible-mode .gap-3 { gap: 1.25rem !important; }
+      .accessible-mode .gap-4 { gap: 1.5rem !important; }
+      .accessible-mode .gap-6 { gap: 2rem !important; }
+      .accessible-mode .gap-8 { gap: 3rem !important; }
+
+      .accessible-mode .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem !important; }
+      .accessible-mode .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem !important; }
+
+      .accessible-mode button,
+      .accessible-mode input,
+      .accessible-mode select,
+      .accessible-mode textarea,
+      .accessible-mode [role="button"] {
+        min-height: 80px !important;
+      }
+      
+      .accessible-mode input,
+      .accessible-mode select {
+        height: 80px !important;
+      }
+
+      .accessible-mode svg {
+         transform: scale(1.2);
+      }
+      
+      .accessible-mode .overflow-x-auto {
+        scrollbar-width: thin;
+      }
+
+      /* Modal behavior in PMR mode: align to bottom of the reachable zone */
+      .accessible-mode .modal-overlay {
+        align-items: flex-end !important;
+      }
+      .accessible-mode .modal-content {
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        margin-bottom: 0 !important;
+        max-height: 45vh !important;
+      }
+
+      @keyframes pulse-soft {
+        0%, 100% { opacity: 0.7; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.03); }
+      }
+      .animate-pulse-soft {
+        animation: pulse-soft 3s ease-in-out infinite;
+      }
+
+      @keyframes pulse-strong {
+        0%, 100% { opacity: 0.6; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.12); }
+      }
+      .animate-pulse-strong {
+        animation: pulse-strong 2s ease-in-out infinite;
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.3/client",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-qr-code": "https://esm.sh/react-qr-code@2.0.15",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 text-slate-800 antialiased h-screen overflow-hidden selection:bg-blue-200 text-lg">
+    <div id="root" class="h-full w-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

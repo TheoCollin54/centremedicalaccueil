@@ -1,0 +1,5 @@
+{
+  "name": "MediKiosk Appointment",
+  "description": "A touch-optimized medical kiosk interface for patient appointment booking.",
+  "requestFramePermissions": []
+}
